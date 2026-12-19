@@ -176,6 +176,13 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
+    // Right before the payment, as the SDK docs recommend: Protegey links a transaction to the
+    // customer's last identify() of the past ~15 minutes, so without this a payment made long
+    // after app start would show no device data. Best effort: the payment goes out either way.
+    try {
+      await protegey.device.identify(externalCustomerId: _customerId);
+    } catch (_) {}
+
     final reference = 'txn-${DateTime.now().millisecondsSinceEpoch}';
     try {
       final result = await protegey.transactions.report(TransactionInput(
