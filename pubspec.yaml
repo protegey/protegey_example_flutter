@@ -48,6 +48,14 @@ dependencies:
       path: protegey_sdk_location
       ref: main
 
+# protegey_sdk_location depends on protegey_sdk by path inside the same repo, which pub resolves to a
+# pinned commit; this override makes both packages use the same `main`, so they never conflict.
+dependency_overrides:
+  protegey_sdk:
+    git:
+      url: https://github.com/protegey/protegey_flutter_sdk.git
+      ref: main
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
